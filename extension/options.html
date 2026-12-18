@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Relay for Gemini · MCP 设置</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="stylesheet" href="options.css">
+<script src="options.js" defer></script>
+</head>
+<body>
+<main class="page">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" id="brandMark" aria-hidden="true">
+        <img id="brandIcon" src="icon.svg" alt="" width="48" height="48">
+        <svg id="brandFallback" class="brand-fallback" viewBox="0 0 48 48" focusable="false">
+          <defs>
+            <linearGradient id="brandGradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#0b1d3a"/>
+              <stop offset="1" stop-color="#0f8f88"/>
+            </linearGradient>
+          </defs>
+          <rect width="48" height="48" rx="14" fill="url(#brandGradient)"/>
+          <path d="M15 24h18" stroke="#7ff0e4" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="14" cy="24" r="4.2" fill="#ffffff"/>
+          <circle cx="34" cy="24" r="4.2" fill="#ffffff"/>
+          <circle cx="24" cy="24" r="2.2" fill="#7ff0e4"/>
+        </svg>
+      </div>
+      <div class="brand-copy">
+        <h1 data-i18n="brandTitle">Relay for Gemini · MCP</h1>
+        <p class="brand-subtitle" data-i18n="brandSubtitle">本机配对与授权设置</p>
+      </div>
+    </div>
+    <div class="lang-switch" role="group" aria-label="切换语言" data-i18n-aria="languageLabel">
+      <button type="button" class="lang-btn" data-lang="zh" aria-pressed="true">中文</button>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">English</button>
+    </div>
+  </header>
+
+  <section class="card status-card" aria-labelledby="statusTitle">
+    <div class="status-head">
+      <h2 class="section-title" id="statusTitle" data-i18n="statusTitle">连接状态</h2>
+      <p class="status-hint" data-i18n="statusHint">每 2 秒自动检查一次</p>
+    </div>
+    <div class="status-grid">
+      <div class="status-item is-off" id="statusConnectedItem">
+        <span class="status-dot" aria-hidden="true"></span>
+        <div class="status-copy">
+          <span class="status-label" data-i18n="statusConnectedLabel">本机 MCP</span>
+          <strong class="status-value" id="statusConnectedValue">未连接</strong>
+        </div>
+      </div>
+      <div class="status-item is-off" id="statusSelectedItem">
+        <span class="status-dot" aria-hidden="true"></span>
+        <div class="status-copy">
+          <span class="status-label" data-i18n="statusSelectedLabel">Gemini 标签页</span>
+          <strong class="status-value" id="statusSelectedValue">未选定</strong>
+        </div>
+      </div>
+      <div class="status-item is-off" id="statusPairedItem">
+        <span class="status-dot" aria-hidden="true"></span>
+        <div class="status-copy">
+          <span class="status-label" data-i18n="statusPairedLabel">本机配对</span>
+          <strong class="status-value" id="statusPairedValue">未配对</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card steps-card" aria-labelledby="stepsTitle">
+    <h2 class="section-title" id="stepsTitle" data-i18n="stepsTitle">连接步骤</h2>
+    <ol class="steps">
+      <li class="step">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div class="step-body">
+          <h3 data-i18n="step1Title">选择本机配对文件</h3>
+          <p data-i18n="step1Desc">运行 Linux 配套安装脚本后，选择主目录 Relay-Gemini 文件夹里的 pair.json。文件仅在本地读取，不会执行，也不会显示密钥。</p>
+          <div class="file-row">
+            <input type="file" id="file" class="visually-hidden" accept=".js,.json,application/json,text/javascript">
+            <label class="file-picker" for="file" data-i18n="chooseFile">选择文件</label>
+            <span id="fileName" class="file-name">尚未选择文件</span>
+          </div>
+          <p class="hint" data-i18n="fileHint">支持旧版 pair.js（兼容换行）与 JSON 格式</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-num" aria-hidden="true">2</span>
+        <div class="step-body">
+          <h3 data-i18n="step2Title">阅读授权说明并确认</h3>
+          <p data-i18n="step2Desc">连接后，本机 MCP 服务可以：</p>
+          <ul class="permission-list">
+            <li data-i18n="permRead">读取你选定的 Gemini 会话内容</li>
+            <li data-i18n="permSend">以你的名义代发提示词</li>
+            <li data-i18n="permUpload">将你授权的本地文件上传到 Gemini</li>
+          </ul>
+          <p class="callout" data-i18n="modelWarning">你的 MCP 客户端可能会将读取到的内容发送给其模型提供商。请只连接你信任的本机电脑，并仅上传你同意共享的文件。</p>
+          <label class="consent" for="consent">
+            <input type="checkbox" id="consent">
+            <span data-i18n="consentLabel">我已阅读并授权：允许本机 MCP 读取会话、代发提示词，并上传我授权的文件到 Gemini；我理解客户端可能将内容发送给模型提供商。</span>
+          </label>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-num" aria-hidden="true">3</span>
+        <div class="step-body">
+          <h3 data-i18n="step3Title">连接并开始使用</h3>
+          <p data-i18n="step3Desc">勾选上方授权并点击“连接”后，配对密钥才会写入扩展的本地存储。点击工具栏图标可选定 Gemini 标签页。</p>
+          <div class="action-row">
+            <button type="button" id="connect" class="btn btn-primary" disabled data-i18n="connectButton">连接</button>
+          </div>
+          <p id="feedback" class="status-message" role="status" aria-live="polite"></p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="card danger-card" aria-labelledby="clearTitle">
+    <div class="danger-copy">
+      <h2 id="clearTitle" data-i18n="clearTitle">清除配对</h2>
+      <p data-i18n="clearDesc">从当前浏览器中移除已保存的本机配对密钥，并断开连接。</p>
+    </div>
+    <button type="button" id="clear" class="btn btn-danger" data-i18n="clearButton">清除配对</button>
+  </section>
+
+  <footer class="page-footer">
+    <a href="privacy.html" target="_blank" rel="noopener" data-i18n="privacyLink">隐私说明</a>
+    <span class="footer-dot" aria-hidden="true">·</span>
+    <span data-i18n="footerNote">配对信息保存在本机。本页面不加载远程资源。</span>
+  </footer>
+</main>
+</body>
+</html>

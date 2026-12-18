@@ -1,0 +1,8 @@
+{
+  "description": {
+    "message": "让本机 MCP 客户端与选定的 Gemini 对话交互。需要安装 Linux 配套服务。独立开发，与 Google 无隶属关系。"
+  },
+  "select": {
+    "message": "Relay · 选定当前 Gemini 标签页"
+  }
+}

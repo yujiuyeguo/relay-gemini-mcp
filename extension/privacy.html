@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relay for Gemini · MCP | Privacy / 隐私说明</title>
+<link rel="stylesheet" href="privacy.css">
+<main>
+<header><img src="icon.svg" alt="" width="44" height="44"> Relay for Gemini · MCP</header>
+<nav><a href="#zh">中文</a> · <a href="#en">English</a></nav>
+<section id="zh">
+<h1>隐私与控制</h1>
+<p>版本 1.0.0 · 2026-12-18</p>
+<p>Relay 是独立开发的 Firefox 扩展。配对前不会连接配套服务。配对即授权本机配套服务接收所选对话信息、在 Gemini 网页执行指令。请只连接你信任的电脑和 MCP 客户端。</p>
+<h2>哪些数据会传输？</h2>
+<p>扩展根据工具调用向本机服务返回 Gemini 标签编号、对话地址、页面与草稿状态、消息摘要、模型回复及图片状态。通过本机回环地址 127.0.0.1:38723 与服务通信。MCP 客户端可能把返回内容提供给其模型服务。请检查客户端的数据政策。</p>
+<p>发送的提示词和上传的文件由 Gemini 处理。上传工具即使使用 send=false 也会把附件上传到 Gemini，区别在于不会点击发送。自动任务可以分多轮发送消息。下载使用 Firefox 的保存位置。扩展没有广告、分析 SDK 或开发者遥测。</p>
+<h2>数据保存在哪里？</h2>
+<p>配对文件保存在 ~/Relay-Gemini/pair.json，浏览器配置中也保存配对密钥。请勿分享此文件。配套程序默认在 ~/.local/state/relay-gemini/store.db 明文保存对话地址、任务计划、提示词、回复及下载路径，直到你删除。文件上传仅限指定项目的 output 目录。可选的角色视角检查在本机处理下载的原图。</p>
+<h2>如何停止或删除？</h2>
+<p>设置页的“清除配对”会断开连接并移除扩展保存的密钥。使用 gemini_task_forget 和 gemini_forget_conversation 删除本机记录。卸载保留本机数据。彻底清理时，停止服务和客户端后按安装说明删除本机文件。已发送的内容、浏览器下载和第三方保留的数据需要分别管理。反馈可通过安装来源的支持渠道提交，请勿附带密钥或私人对话。</p>
+</section>
+<section id="en" lang="en">
+<h1>Privacy and control</h1>
+<p>Version 1.0.0 · 18 December 2026</p>
+<p>Relay is an independent Firefox extension. It connects to the local companion only after pairing. Pairing allows that companion to receive information from selected Gemini conversations and operate the Gemini page. Use only trusted computers and MCP clients.</p>
+<h2>Data flow</h2>
+<p>On tool requests the extension returns Gemini tab IDs, conversation URLs, page and draft status, message digests, model responses and image status over loopback at 127.0.0.1:38723. Your MCP client may send results to its model provider. Check the client’s data policies.</p>
+<p>Gemini processes prompts and uploaded files. Upload tools transfer attachments to Gemini even when send=false. That setting leaves the send button untouched. Automated tasks can send several messages. Firefox handles downloads. Relay has no ads, analytics SDK or developer telemetry.</p>
+<h2>Retention</h2>
+<p>The pairing key is stored in ~/Relay-Gemini/pair.json and in local extension storage. Never share it. The companion keeps conversation URLs, plans, prompts, replies and download paths in plain text in ~/.local/state/relay-gemini/store.db until deleted. Uploads are limited to the configured project’s output folder. Optional character view checks run locally on downloaded originals.</p>
+<h2>Controls</h2>
+<p>Clear pairing in Settings to disconnect and remove the browser key. Use gemini_task_forget and gemini_forget_conversation to delete local records. Uninstalling preserves local data. Stop the service and client before removing data as described in the installation guide. Manage Gemini history, downloaded files and third-party records separately. Use the support channel at your distribution source for questions. Do not attach keys or private chats.</p>
+</section></main></html>

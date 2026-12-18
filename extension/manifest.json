@@ -1,0 +1,45 @@
+{
+  "manifest_version": 2,
+  "name": "Relay for Gemini · MCP",
+  "version": "1.0.0",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{f24ef3d1-ce3e-4d4c-81c2-cc39a3de472d}",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": [
+          "websiteContent",
+          "personalCommunications"
+        ]
+      }
+    }
+  },
+  "permissions": [
+    "https://gemini.google.com/*",
+    "storage"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ],
+    "persistent": true
+  },
+  "browser_action": {
+    "default_title": "__MSG_select__",
+    "default_icon": "icon.svg"
+  },
+  "content_security_policy": "script-src 'self'; object-src 'none'; connect-src ws://127.0.0.1:38723",
+  "description": "__MSG_description__",
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "default_locale": "en",
+  "icons": {
+    "16": "icon.svg",
+    "32": "icon.svg",
+    "48": "icon.svg",
+    "64": "icon.svg",
+    "96": "icon.svg"
+  }
+}

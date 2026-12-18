@@ -1,0 +1,8 @@
+{
+  "name":"relay-gemini-companion",
+  "private":true,
+  "version":"1.0.0",
+  "engines":{"node":">=24"},
+  "type":"module",
+  "dependencies":{"@modelcontextprotocol/sdk":"1.32.2","ws":"8.23.3","zod":"3.25.76"}
+}

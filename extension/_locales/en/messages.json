@@ -1,0 +1,8 @@
+{
+  "description": {
+    "message": "Connect selected Gemini chats to a local MCP client. Requires a Linux companion. Independent of Google."
+  },
+  "select": {
+    "message": "Relay · Select this Gemini tab"
+  }
+}
