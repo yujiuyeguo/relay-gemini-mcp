@@ -1,6 +1,6 @@
 # Relay for Gemini · MCP
 
-[中文](#中文安装) · [English](#english-setup) · [Privacy](extension/privacy.html) · [Store listing](docs/AMO.md)
+[中文](#中文安装) · [English](#english-setup) · [Privacy](extension/privacy.html) · [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/relay-for-gemini-mcp/) · [Listing notes](docs/AMO.md)
 
 Relay connects selected Gemini web conversations in Firefox to a local MCP client. Independent project, unaffiliated with Google or Mozilla. This release includes a Firefox add-on and a required Linux companion.
 
@@ -11,7 +11,7 @@ Relay connects selected Gemini web conversations in Firefox to a local MCP clien
 **需要 Firefox 桌面版 142+、Linux 用户级 systemd、Node.js 24+、npm 和可用的 Gemini 账号。** 需要网络下载 npm 依赖。单独安装扩展无法使用。无需向开发者提供账号、Cookie 或 API 密钥。
 
 1. 解压完整源码包，在含 install.sh 的目录中运行以下命令。使用普通用户，无需 sudo。若旧版 gemini-mcp-bridge.service 正在运行，安装会中止。两套服务共用 38723 端口，迁移前请先结束旧任务。
-2. 从 Firefox 附加组件商店安装签名版。发布前测试可打开 about:debugging#/runtime/this-firefox，选择“临时载入附加组件”，打开 extension/manifest.json。临时加载仅持续到当前 Firefox 退出。
+2. 公开上架后可[从 Firefox 附加组件商店安装签名版](https://addons.mozilla.org/zh-CN/firefox/addon/relay-for-gemini-mcp/)。发布前测试可打开 about:debugging#/runtime/this-firefox，选择“临时载入附加组件”，打开 extension/manifest.json。临时加载仅持续到当前 Firefox 退出。
 3. 在扩展设置页选择主目录下的 Relay-Gemini/pair.json，阅读说明并确认授权，点击“连接”。断开重连时会自动使用保存在当前浏览器配置中的配对信息。不要分享或上传该文件。
 4. 使用安装脚本最后输出的 JSON 配置 MCP 客户端，重启客户端。在 Firefox 登录 Gemini，打开目标对话并点击工具栏 Relay 图标。OK 表示连接成功，ON 表示已选择标签页。调用 gemini_status 检查。
 5. 仅将同意上传的文件放入 ~/Relay-Gemini/output/。上传工具即使 send=false 也会把文件上传到 Gemini。更改项目根目录时配置绝对路径 GEMINI_MCP_PROJECT_ROOT。
@@ -26,7 +26,7 @@ systemctl --user status relay-gemini.service
 
 Use Firefox Desktop 142+ on Linux with user systemd, Node.js 24+, npm and a Gemini account. Extract the full source archive. Run the commands above as your regular user. npm downloads the locked dependencies. The installer prints a client configuration with absolute paths. Copy it into your MCP client and restart that client.
 
-Install the signed extension in Firefox. Before publication, use Load Temporary Add-on in about:debugging#/runtime/this-firefox and select extension/manifest.json. In Settings, choose ~/Relay-Gemini/pair.json, review the consent and click Connect. Keep that file private. Sign in to Gemini in a normal tab and click the Relay toolbar button. OK means connected, ON means a tab is selected. Run gemini_status. The browser and companion must both be running.
+Install the signed extension from [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/relay-for-gemini-mcp/) once publicly listed. Before publication, use Load Temporary Add-on in about:debugging#/runtime/this-firefox and select extension/manifest.json. In Settings, choose ~/Relay-Gemini/pair.json, review the consent and click Connect. Keep that file private. Sign in to Gemini in a normal tab and click the Relay toolbar button. OK means connected, ON means a tab is selected. Run gemini_status. The browser and companion must both be running.
 
 ### Tasks
 
